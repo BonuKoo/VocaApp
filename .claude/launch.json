@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "spring-boot",
+      "runtimeExecutable": "F:\\fastProject\\app\\gradlew.bat",
+      "runtimeArgs": ["bootRun", "--args=--server.port=8081"],
+      "port": 8081
+    }
+  ]
+}

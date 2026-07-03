@@ -1,0 +1,35 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: app
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/vocaandvideoapp
+    username: root
+    password: 1234
+  jpa:
+    hibernate:
+      ddl-auto: update
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+app:
+  seed-dummy-data: true # 로컬 개발용 더미 데이터 시딩 스위치. 운영 배포 시 false로.
+  bulk-dummy-enabled: true # POST /api/dev/bulk-data 대량 더미 생성 스위치. 운영 배포 시 false로.
+
+jwt:
+  # HS512 서명용 시크릿 (64바이트 이상). 운영 환경에서는 JWT_SECRET 환경변수로 반드시 교체할 것.
+  secret: ${JWT_SECRET:voca-app-local-dev-secret-key-please-override-in-production-0123456789abcdef}
+  expiry-hours: 1        # 액세스 토큰 수명. 만료되면 리프레시 토큰으로 갱신한다.
+  refresh-expiry-days: 14
+
+file:
+  base-dir: ./upload/
+  allowed-video-types: video/mp4,video/webm,video/quicktime
+  allowed-audio-types: audio/mpeg,audio/mp4,audio/wav,audio/x-wav
+  allowed-image-types: image/jpeg,image/png,image/webp
+  max-video-size: 104857600 # 100MB
+  max-audio-size: 20971520  # 20MB
+  max-image-size: 5242880   # 5MB

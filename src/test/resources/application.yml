@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: app-test
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:vocaapp;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+app:
+  bulk-dummy-enabled: true
+
+jwt:
+  secret: test-only-jwt-secret-key-for-integration-tests-0123456789abcdefghijklmn
+  expiry-hours: 1
+  refresh-expiry-days: 1
+
+file:
+  base-dir: ./build/test-upload/
+  allowed-video-types: video/mp4,video/webm,video/quicktime
+  allowed-audio-types: audio/mpeg,audio/mp4,audio/wav,audio/x-wav
+  allowed-image-types: image/jpeg,image/png,image/webp
+  max-video-size: 104857600
+  max-audio-size: 20971520
+  max-image-size: 5242880

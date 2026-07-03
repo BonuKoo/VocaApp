@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./gradlew compileJava -q)",
+      "Bash(find \"C:/Users/User/.gradle/caches\" -iname \"spring-boot-starter-webmvc-test*.jar\" -o -iname \"spring-boot-test-autoconfigure*.jar\" 2>/dev/null | head -20)",
+      "Bash(./gradlew test *)",
+      "Bash(./gradlew dependencies *)",
+      "Bash(jar tf *)",
+      "Bash(mkdir -p /tmp/springtest_extract)",
+      "Bash(cd /tmp)",
+      "Bash(unzip -o -q C:/Users/User/.gradle/caches/modules-2/files-2.1/org.springframework/spring-test/6.2.19/e49cfc2dab98a634bdc3e24db8e021c5125d3ffd/spring-test-6.2.19.jar org/springframework/test/web/servlet/request/MockMvcRequestBuilders.class -d /tmp/springtest_extract)",
+      "Bash(javap -p /tmp/springtest_extract/org/springframework/test/web/servlet/request/MockMvcRequestBuilders.class)",
+      "mcp__visualize__read_me",
+      "mcp__visualize__show_widget",
+      "Bash(./gradlew.bat compileJava compileTestJava -q)",
+      "Bash(./gradlew.bat test *)",
+      "Bash(timeout 170 ./gradlew.bat :app:compileDebugKotlin -q)",
+      "Bash(where adb *)",
+      "Bash(adb devices *)",
+      "Bash(where emulator *)",
+      "Bash(./gradlew.bat compileJava -q)",
+      "PowerShell(Write-Output \"ANDROID_AVD_HOME=$env:ANDROID_AVD_HOME\"; Write-Output \"ANDROID_SDK_HOME=$env:ANDROID_SDK_HOME\"; Write-Output \"ANDROID_USER_HOME=$env:ANDROID_USER_HOME\"; Write-Output \"---\"; Get-ChildItem \"$env:USERPROFILE\\\\.android\\\\avd\" -ErrorAction SilentlyContinue | Select-Object Name, Length; Write-Output \"---F drive free space---\"; Get-PSDrive F | Select-Object Used,Free)",
+      "Bash(./gradlew.bat installDebug -q)",
+      "PowerShell(netsh int ipv4 show excludedportrange protocol=tcp)",
+      "Bash(tasklist //FI \"PID eq 17956\")",
+      "PowerShell(Stop-Process -Id 17956 -Force -Confirm:$false)",
+      "PowerShell(Get-NetTCPConnection -LocalPort 8080 -ErrorAction SilentlyContinue)",
+      "Bash(./gradlew.bat :app:compileDebugKotlin -q)",
+      "Bash(curl -s \"https://search.maven.org/solrsearch/select?q=g:org.springdoc+AND+a:springdoc-openapi-starter-webmvc-ui&rows=3&wt=json\")",
+      "Bash(curl -s \"https://repo1.maven.org/maven2/org/springdoc/springdoc-openapi-starter-webmvc-ui/\")"
+    ]
+  }
+}

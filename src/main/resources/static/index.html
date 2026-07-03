@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voca App 관리 콘솔</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <h1>Voca App 관리 콘솔</h1>
+    <nav id="main-nav" class="hidden">
+        <button class="nav-btn" data-view="view-accounts">계정</button>
+        <button class="nav-btn" data-view="view-books">단어장</button>
+        <button class="nav-btn" data-view="view-items">단어</button>
+    </nav>
+    <div id="auth-info" class="auth-info hidden">
+        <span id="auth-user"></span>
+        <button id="btn-logout" class="secondary">로그아웃</button>
+    </div>
+</header>
+
+<div id="banner" class="banner hidden"></div>
+
+<main>
+    <!-- 로그인 -->
+    <section id="view-login" class="view">
+        <h2>로그인</h2>
+        <form id="form-login" class="card">
+            <h3>계정으로 로그인</h3>
+            <label>이메일 <input type="email" name="email" required></label>
+            <label>비밀번호 <input type="password" name="password" required></label>
+            <button type="submit">로그인</button>
+            <p class="hint">개발 시드 계정: student@example.com / 1234 · teacher@example.com / 1234</p>
+        </form>
+
+        <form id="form-signup" class="card">
+            <h3>처음이라면 회원가입</h3>
+            <label>이메일 <input type="email" name="email" required></label>
+            <label>비밀번호 <input type="password" name="password" required></label>
+            <label>이름 <input type="text" name="name"></label>
+            <label>역할
+                <select name="role" required>
+                    <option value="STUDENT">학생</option>
+                    <option value="TEACHER">선생님</option>
+                    <option value="ADMIN">관리자</option>
+                </select>
+            </label>
+            <button type="submit">가입하고 로그인</button>
+        </form>
+    </section>
+
+    <!-- 계정 -->
+    <section id="view-accounts" class="view">
+        <h2>계정</h2>
+        <form id="form-create-account" class="card">
+            <h3>계정 등록</h3>
+            <label>이메일 <input type="email" name="email" required></label>
+            <label>비밀번호 <input type="password" name="password" required></label>
+            <label>이름 <input type="text" name="name"></label>
+            <label>역할
+                <select name="role" required>
+                    <option value="STUDENT">학생</option>
+                    <option value="TEACHER">선생님</option>
+                    <option value="ADMIN">관리자</option>
+                </select>
+            </label>
+            <button type="submit">등록</button>
+        </form>
+
+        <form id="form-lookup-account" class="card">
+            <h3>ID로 조회</h3>
+            <label>계정 ID <input type="number" name="accountId" required></label>
+            <button type="submit">조회</button>
+            <div id="account-lookup-result"></div>
+        </form>
+
+        <div class="card">
+            <h3>이번 세션에서 생성한 계정</h3>
+            <p class="hint">계정 전체 목록 API가 없어 생성한 항목만 여기 누적됩니다. 단어장 생성 시 creatorId로 사용하세요.</p>
+            <table>
+                <thead><tr><th>ID</th><th>이메일</th><th>이름</th><th>역할</th></tr></thead>
+                <tbody id="recent-accounts-body"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- 단어장 목록 -->
+    <section id="view-books" class="view">
+        <h2>단어장</h2>
+        <form id="form-create-book" class="card">
+            <h3>단어장 생성</h3>
+            <label>제목 <input type="text" name="title" required></label>
+            <label>유형
+                <select name="bookType" required>
+                    <option value="CUSTOM">사용자 생성 단어장</option>
+                    <option value="DEFAULT">시스템 기본 제공 단어장</option>
+                </select>
+            </label>
+            <label>생성자 계정 ID <input type="number" name="creatorId" required></label>
+            <button type="submit">생성</button>
+        </form>
+
+        <div class="card">
+            <h3>검색</h3>
+            <form id="form-search-books" class="inline-form">
+                <label>유형
+                    <select name="bookType">
+                        <option value="">전체</option>
+                        <option value="CUSTOM">사용자 생성</option>
+                        <option value="DEFAULT">기본 제공</option>
+                    </select>
+                </label>
+                <label>생성자 ID <input type="number" name="creatorId"></label>
+                <button type="submit">검색</button>
+            </form>
+            <table>
+                <thead><tr><th>ID</th><th>제목</th><th>유형</th><th>생성자</th><th>동작</th></tr></thead>
+                <tbody id="books-body"></tbody>
+            </table>
+            <div class="pagination" id="books-pagination"></div>
+        </div>
+    </section>
+
+    <!-- 단어장 상세 (포함 단어 = 매핑) -->
+    <section id="view-book-detail" class="view">
+        <button class="link-btn" data-view="view-books">&larr; 단어장 목록으로</button>
+        <h2 id="book-detail-title">단어장 상세</h2>
+        <p id="book-detail-info" class="hint"></p>
+
+        <div class="card">
+            <h3>단어 추가</h3>
+            <form id="form-add-book-item" class="inline-form">
+                <label>단어 ID <input type="number" name="vocaItemId" required></label>
+                <button type="submit">추가</button>
+            </form>
+            <p class="hint">단어 ID를 모르면 "단어" 탭에서 먼저 검색/생성하세요.</p>
+        </div>
+
+        <div class="card">
+            <h3>포함된 단어</h3>
+            <table>
+                <thead><tr><th>매핑ID</th><th>단어</th><th>뜻</th><th>품사</th><th>동작</th></tr></thead>
+                <tbody id="book-items-body"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- 단어 목록 -->
+    <section id="view-items" class="view">
+        <h2>단어</h2>
+        <form id="form-create-item" class="card">
+            <h3>단어 생성</h3>
+            <label>단어 <input type="text" name="word" required></label>
+            <label>뜻 <input type="text" name="meaning" required></label>
+            <label>품사
+                <select name="partOfSpeech" required>
+                    <option value="NOUN">명사</option>
+                    <option value="VERB">동사</option>
+                    <option value="ADJECTIVE">형용사</option>
+                    <option value="ADVERB">부사</option>
+                    <option value="PREPOSITION">전치사</option>
+                    <option value="CONJUNCTION">접속사</option>
+                    <option value="INTERJECTION">감탄사</option>
+                </select>
+            </label>
+            <button type="submit">생성</button>
+        </form>
+
+        <div class="card">
+            <h3>검색</h3>
+            <form id="form-search-items" class="inline-form">
+                <label>키워드 <input type="text" name="keyword" placeholder="단어 또는 뜻"></label>
+                <label>품사
+                    <select name="partOfSpeech">
+                        <option value="">전체</option>
+                        <option value="NOUN">명사</option>
+                        <option value="VERB">동사</option>
+                        <option value="ADJECTIVE">형용사</option>
+                        <option value="ADVERB">부사</option>
+                        <option value="PREPOSITION">전치사</option>
+                        <option value="CONJUNCTION">접속사</option>
+                        <option value="INTERJECTION">감탄사</option>
+                    </select>
+                </label>
+                <button type="submit">검색</button>
+            </form>
+            <table>
+                <thead><tr><th>ID</th><th>단어</th><th>뜻</th><th>품사</th><th>수정일시</th><th>동작</th></tr></thead>
+                <tbody id="items-body"></tbody>
+            </table>
+            <div class="pagination" id="items-pagination"></div>
+        </div>
+    </section>
+
+    <!-- 단어 상세 (영상 관리) -->
+    <section id="view-item-detail" class="view">
+        <button class="link-btn" data-view="view-items">&larr; 단어 목록으로</button>
+        <h2 id="item-detail-title">단어 상세 · 영상 관리</h2>
+        <p id="item-detail-info" class="hint"></p>
+
+        <div class="media-slots" id="media-slots"></div>
+    </section>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
